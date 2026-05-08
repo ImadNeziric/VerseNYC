@@ -1,0 +1,262 @@
+/* VERSE | ASTORIA 2026
+    Core Design Language
+*/
+
+/* --- 1. RESET & CORE --- */
+* { 
+    margin: 0; 
+    padding: 0; 
+    box-sizing: border-box; 
+    text-decoration: none; 
+    list-style: none; 
+}
+
+:root {
+    --white: #ffffff;
+    --black: #000000;
+    --gray: #707070;
+    --light-gray: #f4f4f4;
+    --soft-white: #fafafa;
+    --font-main: 'Inter', sans-serif;
+    --font-serif: 'Playfair Display', serif;
+    --transition: all 0.8s cubic-bezier(0.19, 1, 0.22, 1);
+}
+
+body {
+    background-color: var(--white);
+    color: var(--black);
+    font-family: var(--font-main);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+}
+
+/* --- 2. NAVIGATION --- */
+.navbar {
+    position: fixed;
+    top: 0; 
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 2.5rem 5%;
+    z-index: 9999;
+    background: var(--white);
+    border-bottom: 1px solid #f0f0f0;
+    transition: var(--transition);
+}
+
+.logo a {
+    color: var(--black);
+    font-size: 1.2rem;
+    letter-spacing: 0.4em;
+    font-weight: 500;
+}
+
+.nav-links { 
+    display: flex; 
+    gap: 3rem; 
+}
+
+.nav-links a {
+    color: var(--black);
+    text-transform: uppercase;
+    font-size: 0.75rem;
+    letter-spacing: 0.15em;
+    font-weight: 500;
+    transition: opacity 0.3s ease;
+}
+
+.nav-links a:hover {
+    opacity: 0.5;
+}
+
+/* --- 3. LAYOUT ENGINE --- */
+.container { 
+    padding: 12rem 8%; 
+    max-width: 1400px; 
+    margin: 0 auto; 
+}
+
+.grid-2 { 
+    display: grid; 
+    grid-template-columns: 1fr 1fr; 
+    gap: 10%; 
+    align-items: center; 
+}
+
+.pt-large { 
+    padding-top: 5rem; 
+}
+
+/* --- 4. TYPOGRAPHY --- */
+h1, h2 { 
+    font-family: var(--font-serif); 
+    font-weight: 600; 
+    line-height: 1.1; 
+}
+
+.eyebrow { 
+    display: block; 
+    text-transform: uppercase; 
+    font-size: 0.7rem; 
+    letter-spacing: 0.3em; 
+    color: var(--gray); 
+    margin-bottom: 1.5rem; 
+}
+
+.info-block { 
+    margin-bottom: 2rem; 
+}
+
+.info-block h3 {
+    text-transform: uppercase;
+    font-size: 0.7rem;
+    letter-spacing: 0.2em;
+    margin-bottom: 0.5rem;
+}
+
+.info-block p {
+    color: var(--gray);
+    font-size: 1.1rem;
+}
+
+/* --- 5. COMPONENTS --- */
+.location-image img {
+    width: 100%;
+    height: auto;
+    display: block;
+    filter: grayscale(20%) contrast(110%);
+}
+
+.btn {
+    display: inline-block;
+    padding: 1.5rem 3.5rem;
+    background: var(--black);
+    color: var(--white) !important;
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 0.2em;
+    transition: var(--transition);
+    border: none;
+    cursor: pointer;
+}
+
+.btn:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+}
+
+.secondary-btn {
+    background: transparent;
+    color: var(--black) !important;
+    border: 1px solid #ddd;
+}
+
+.contact-actions { 
+    display: flex; 
+    gap: 1.5rem; 
+    margin-top: 2rem; 
+}
+
+/* --- 6. FOOTER --- */
+.footer-minimal {
+    padding: 8rem 5% 2rem;
+    background: var(--white);
+    border-top: 1px solid #f0f0f0;
+}
+
+.footer-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    margin-bottom: 4rem;
+}
+
+.social-link {
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 0.2em;
+    color: var(--black);
+    font-weight: 500;
+    position: relative;
+    padding-bottom: 5px;
+}
+
+.social-link::after {
+    content: '';
+    position: absolute;
+    width: 0;
+    height: 1px;
+    bottom: 0;
+    left: 0;
+    background-color: var(--black);
+    transition: var(--transition);
+}
+
+.social-link:hover::after {
+    width: 100%;
+}
+
+.legal-links p {
+    font-size: 0.65rem;
+    letter-spacing: 0.1em;
+    color: #999;
+}
+
+.massive-logo {
+    font-size: 22vw;
+    font-family: var(--font-serif);
+    text-align: center;
+    line-height: 0.7;
+    margin: 0;
+    letter-spacing: -0.02em;
+    color: var(--black);
+    pointer-events: none;
+    user-select: none;
+}
+
+/* --- 7. ANIMATIONS --- */
+.reveal { 
+    opacity: 0; 
+    transform: translateY(30px); 
+    transition: var(--transition); 
+}
+
+.reveal.active { 
+    opacity: 1; 
+    transform: translateY(0); 
+}
+
+/* --- 8. RESPONSIVE DESIGN (The Magic) --- */
+@media (max-width: 900px) {
+    .grid-2 { 
+        grid-template-columns: 1fr; 
+        gap: 4rem; 
+    }
+    
+    .container { 
+        padding: 8rem 5%; 
+    }
+    
+    .nav-links { 
+        display: none; 
+    }
+    
+    .contact-actions { 
+        flex-direction: column; 
+    }
+    
+    .btn { 
+        width: 100%; 
+        text-align: center;
+    }
+    
+    h1 { 
+        font-size: 4rem !important; 
+    }
+    
+    .massive-logo { 
+        font-size: 25vw; 
+    }
+}
